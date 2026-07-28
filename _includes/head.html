@@ -10,6 +10,15 @@
 
 <script>
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  try {
+    var savedLanguage = localStorage.getItem('site-language');
+    if (savedLanguage === 'zh') {
+      document.documentElement.dataset.language = 'zh';
+      document.documentElement.lang = 'zh-CN';
+    }
+  } catch (error) {
+    // Keep the English default when local storage is unavailable.
+  }
 </script>
 
 <!-- For all browsers -->

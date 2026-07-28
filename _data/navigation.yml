@@ -9,7 +9,9 @@
 
 main:
   - title: "Research"
+    title_zh: "研究"
     url: /research/
 
   - title: "Talks"
+    title_zh: "报告"
     url: /talks/

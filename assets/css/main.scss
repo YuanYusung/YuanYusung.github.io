@@ -41,3 +41,19 @@
     "vendor/font-awesome/solid",
     "vendor/font-awesome/brands"
 ;
+
+.i18n-zh {
+  display: none;
+}
+
+html[data-language="zh"] .i18n-en {
+  display: none !important;
+}
+
+html[data-language="zh"] .i18n-zh {
+  display: inline;
+}
+
+html[data-language="zh"] .i18n-zh.i18n-block {
+  display: block;
+}

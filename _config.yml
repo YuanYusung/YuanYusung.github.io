@@ -25,10 +25,14 @@ author:
   # Biographic information
   avatar           : "yuanyusong.png"
   name             : "Yuan Yusong (袁宇嵩)"
+  name_zh          : "袁宇嵩"
   pronouns         : # example: "she/her"  
   bio              : "Incoming Ph.D. Student in Geophysics"
+  bio_zh           : "中国科学技术大学地球物理学博士生（2026 年秋季入学）"
   location         : "Wuhan, China"
+  location_zh      : "中国武汉"
   employer         : "University of Science and Technology of China"
+  employer_zh      : "中国科学技术大学"
   uri              : # URL
   email            : "yusong.yuan@cug.edu.cn" 
 
