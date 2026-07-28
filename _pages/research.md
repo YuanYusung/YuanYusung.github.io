@@ -12,6 +12,7 @@ My research focuses on extracting information about seismic sources and wave-pro
 - surface-wave denoising and higher-mode surface-wave separation; and
 - high-resolution imaging of seafloor sediments and fault zones.
 
-## Manuscript in preparation
+## Manuscript in process
 
-**Y. Yuan**, H. Qiu\*, et al. *Mitigating the Resolution-SNR Trade-Off in DAS Ambient Noise Imaging: Application to Monterey Bay*.
+1. **Y. Yuan**, H. Qiu\*, et al. *Mitigating the Resolution-SNR Trade-Off in DAS Ambient Noise Imaging: Application to Monterey Bay*. (under review)
+2. **Y. Yuan**, H. Qiu\*, et al. *Multimodal surface waves reveal the fine structure of the damage zone in the San Jacinto fault zone near Anza*. (in preparation)
