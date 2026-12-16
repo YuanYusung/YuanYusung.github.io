@@ -3,23 +3,23 @@
     ========================================================================== */
 
 /* Color codes used for the theme */
-$primary-color              : #9abff7;
+$primary-color              : #f2a8b3;
 $gray                       : #7a8288;
 $dark-gray                  : mix(#000, $gray, 40%);
 $darker-gray                : mix(#000, $gray, 60%);
 $light-gray                 : mix(#fff, $gray, 50%);
 
-$background                 : #151c28;
+$background                 : #1a1a1d;
 $background-light           : mix(#fff, $background, 80%);
 $background-lighter         : mix(#fff, $background, 90%);
-$text                       : #e5e9f1;
-$link                       : #9abff7;
+$text                       : #e7e5df;
+$link                       : $primary-color;
 $link-dark                  : mix(#000, $link, 25%);
 $link-light                 : mix(#fff, $link, 25%);
 
 /* Color codes used for the site */
 $danger-color               : #ee5f5b;
-$info-color                 : #9abff7;
+$info-color                 : $primary-color;
 $notice-color               : #7a8288;
 $success-color              : #62c462;
 $warning-color              : #f89406;
@@ -38,19 +38,20 @@ $sidebar-screen-min-width   : 1024px;
 html[data-theme="dark"] {
     --global-base-color                 : #{$primary-color};
     --global-bg-color                   : #{$background};
-    --global-footer-bg-color            : #101722;
-    --global-border-color               : #354159;
-    --global-dark-border-color          : #3c4960;
-    --global-code-background-color      : #202c3e;
-    --global-code-text-color            : #e1ebfc;
-    --global-fig-caption-color          : #c3cfe1;
-    --global-link-color                 : #9abff7;
-    --global-link-color-hover           : #cce0ff;
-    --global-link-color-visited         : #b4c4f2;
-    --global-masthead-link-color        : #d1daea;
-    --global-masthead-link-color-hover  : #cce0ff;
+    --global-footer-bg-color            : #161619;
+    --global-border-color               : #3b3b40;
+    --global-dark-border-color          : #505055;
+    --global-code-background-color      : #27272b;
+    --global-code-text-color            : #eeebe6;
+    --global-fig-caption-color          : #c6c3c0;
+    --global-link-color                 : var(--global-base-color);
+    --global-link-color-hover           : #ffd5dc;
+    --global-link-color-visited         : #e8afc3;
+    --global-masthead-link-color        : #d7d4d0;
+    --global-masthead-link-color-hover  : var(--global-link-color);
+    --global-heading-color              : #f9f7f2;
     --global-text-color                 : #{$text};
-    --global-text-color-light           : #a9b7cd;
-    --global-thead-color                : #34425c;
+    --global-text-color-light           : #b8b4b1;
+    --global-thead-color                : #35353a;
 }
 

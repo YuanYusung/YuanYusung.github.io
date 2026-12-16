@@ -6,7 +6,7 @@ sitemap: false
   "person": {
     "email": {{ site.author.email | jsonify }},
     "name": {{ site.name | jsonify }},
-    "alternate_names": ["袁宇嵩", "Yuan Yusong"],
+    "alternate_names": [{{ site.author.native_name | jsonify }}, {{ site.author.name | jsonify }}],
     "url": {{ '/' | absolute_url | jsonify }},
     "orcid": {{ site.author.orcid | jsonify }},
     "github": "https://github.com/{{ site.author.github }}",

@@ -39,6 +39,6 @@ Run `python scripts/check_site.py _site` after building. This optional check use
 - The paper record contains captions, original numbers, alt text and image dimensions. Its section paragraphs reference these numbers. Some figures use native HTML disclosure controls. Figure 8 also appears on the research page. The same images and captions are available in Markdown, JSON and JSON-LD.
 - Update the email in `_config.yml` for the profile and discovery files.
 
-The site bundles [Source Serif 4](https://fontsource.org/fonts/source-serif-4) and [Source Sans 3](https://fontsource.org/fonts/source-sans-3) from Fontsource Variable 5.3.2. The Latin WOFF2 files and [font license](assets/fonts/source-OFL.txt) are stored locally in `assets/fonts/`.
+The site serves [Inter](https://fontsource.org/fonts/inter) 5.3.2 and [Newsreader](https://fontsource.org/fonts/newsreader) 5.3.1 from Fontsource locally. The Latin WOFF2 files and the [Inter](assets/fonts/inter-OFL.txt) and [Newsreader](assets/fonts/newsreader-OFL.txt) licenses are in `assets/fonts/`.
 
 The underlying [Academic Pages](https://github.com/academicpages/academicpages.github.io) template is based on [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes). Its MIT license covers the template. Papers, datasets and software carry their own terms.

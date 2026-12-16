@@ -2,7 +2,7 @@
     DEFAULT THEME - LIGHT VERSION
     ========================================================================== */
 /* Color codes used for the theme */
-$primary-color              : #244f88;
+$primary-color              : #91384b;
 $gray                       : #7a8288;
 $dark-gray                  : mix(#000, $gray, 40%);
 $darker-gray                : mix(#000, $gray, 60%);
@@ -11,7 +11,7 @@ $lighter-gray               : mix(#fff, $gray, 90%);
 
 /* Color codes used for the site */
 $danger-color               : #ee5f5b;
-$info-color                 : #244f88;
+$info-color                 : $primary-color;
 $notice-color               : #7a8288;
 $success-color              : #62c462;
 $warning-color              : #f89406;
@@ -29,20 +29,21 @@ $sidebar-screen-min-width   : 1024px;
 /* Default light theme for the site */
 :root {
     --global-base-color                 : #{$primary-color};
-    --global-bg-color                   : #ffffff;
-    --global-footer-bg-color            : #f6f8fb;
-    --global-border-color               : #dce2eb;
-    --global-dark-border-color          : #cdd6e1;
-    --global-code-background-color      : #f4f6fa;
-    --global-code-text-color            : #2a3b53;
-    --global-fig-caption-color          : #44546a;
-    --global-link-color                 : #244f88;
-    --global-link-color-hover           : #102f58;
-    --global-link-color-visited         : #35497d;
-    --global-masthead-link-color        : #34455d;
-    --global-masthead-link-color-hover  : #102f58;
-    --global-text-color                 : #253143;
-    --global-text-color-light           : #56647a;
+    --global-bg-color                   : #fdfcf9;
+    --global-footer-bg-color            : #f6f4ef;
+    --global-border-color               : #dfddd7;
+    --global-dark-border-color          : #cdc9bf;
+    --global-code-background-color      : #f3f1ec;
+    --global-code-text-color            : #343438;
+    --global-fig-caption-color          : #55565c;
+    --global-link-color                 : var(--global-base-color);
+    --global-link-color-hover           : #6f1631;
+    --global-link-color-visited         : #80354b;
+    --global-masthead-link-color        : #434349;
+    --global-masthead-link-color-hover  : var(--global-link-color);
+    --global-heading-color              : #202125;
+    --global-text-color                 : #33363b;
+    --global-text-color-light           : #606168;
     --global-thead-color                : #{$lighter-gray};
 }
 

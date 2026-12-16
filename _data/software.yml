@@ -1,9 +1,12 @@
 - name: MASW
+  summary: "Plot frequency–velocity spectra from SAC correlations."
   description: "Turn two-sided SAC correlations into a frequency–velocity image for inspecting surface-wave modes."
   repository: https://github.com/YuanYusung/MASW
 - name: Neural PSO
+  summary: "Invert Rayleigh-wave dispersion with particle swarm optimization."
   description: "Invert fundamental-mode Rayleigh-wave dispersion with particle swarm optimization and neural guidance for the physical root search."
   repository: https://github.com/YuanYusung/neural-pso-dispersion-inversion
 - name: PySeisAudio
+  summary: "Play seismic recordings alongside waveforms and spectrograms."
   description: "Listen to SAC or miniSEED recordings as audio and follow the waveform and spectrogram in sync."
   repository: https://github.com/YuanYusung/PySeisAudio

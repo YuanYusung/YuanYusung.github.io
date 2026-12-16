@@ -44,14 +44,21 @@ def verify_site(root, schema):
         page = BeautifulSoup(file.read_text(), "html.parser")
         pages[url] = page
         assert page.html["lang"] == "en"
-        assert not page.select("#language-toggle, [lang^=zh], [hreflang^=zh], [href*='/zh/']")
+        assert not page.select("#language-toggle, [hreflang^=zh], [href*='/zh/']")
+        native_names = page.select("[lang^=zh]")
+        assert len(native_names) == 2 and all(
+            "native-name" in node["class"] and node.get_text(strip=True) == "袁宇嵩"
+            for node in native_names
+        ), url
+        assert page.select_one(".masthead .native-name") and page.select_one(".sidebar .native-name")
         assert not page.select(".source-note")
         assert "Manuscript sections" not in page.get_text()
         for font in page.select('link[as="font"]'):
             assert target(root, urlsplit(font["href"]).path).read_bytes()[:4] == b"wOF2"
         assert page.select_one('link[rel="canonical"]')["href"] == url, url
         assert len(page.select("main h1")) == 1 and page.select_one("main h1").get_text(strip=True), url
-        assert page.select_one('link[href$="/assets/css/main.css"]'), url
+        styles = {urlsplit(tag["href"]).path for tag in page.select('link[rel="stylesheet"]')}
+        assert {"/assets/css/main.css", "/assets/css/academic.css"} <= styles, url
         assert page.select_one(".masthead #site-nav"), url
         contact = page.select_one('.sidebar a[href^="mailto:"]')
         assert contact and contact["href"] == "mailto:" + index["person"]["email"], url
@@ -77,6 +84,24 @@ def verify_site(root, schema):
     assert "mailto:" + index["person"]["email"] in llms
     person = json.loads(pages[host].select_one('script[type="application/ld+json"]').string)
     assert person["mainEntity"]["email"] == index["person"]["email"]
+    assert person["mainEntity"]["alternateName"] == index["person"]["alternate_names"]
+    assert "袁宇嵩" in index["person"]["alternate_names"] and "袁宇嵩" in llms
+    home = pages[host].select_one(".home")
+    assert not home.select("p:not(h2 ~ p) strong, p:not(h2 ~ p) b")
+    resource_page = pages[urljoin(host, "resources/")]
+    resources = resource_page.select_one(".resources")
+    expected_links = [
+        "https://doi.org/" + index["archives"]["mars"]["doi"],
+        index["archives"]["tsi"]["repository"],
+        *(tool["repository"] for tool in index["tools"]),
+    ]
+    assert [a["href"] for a in resources.select("a[href]")] == expected_links
+    assert not resources.select("pre, code") and resources.find(id="tsi")
+    records = (json.loads(block.string) for block in resource_page.select('script[type="application/ld+json"]'))
+    dataset = next(record for record in records if record["@type"] == "Dataset")
+    assert {f["contentUrl"] for f in dataset["distribution"]} == {
+        f["url"] for f in index["archives"]["mars"]["files"]
+    }
     cv_url = index["cv"]["url"]
     assert cv_url == index["person"]["github"] + "/cv" and cv_url in llms
     assert person["mainEntity"]["subjectOf"]["url"] == cv_url

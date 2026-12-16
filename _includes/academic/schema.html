@@ -8,7 +8,7 @@
     "@type": "Person", "@id": {{ person_id | jsonify }},
     "email": {{ site.author.email | jsonify }},
     "name": {{ site.name | jsonify }}, "givenName": "Yusong", "familyName": "Yuan",
-    "alternateName": ["袁宇嵩", "Yuan Yusong"],
+    "alternateName": [{{ site.author.native_name | jsonify }}, {{ site.author.name | jsonify }}],
     "url": {{ '/' | absolute_url | jsonify }},
     "image": {{ '/images/yuanyusong.webp' | absolute_url | jsonify }},
     "sameAs": {{ site.social.links | jsonify }},

@@ -13,7 +13,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.view == 'home' %}{{ site.title }} · {{ page.title | escape }}{% else %}{{ page.title | escape }} · {{ site.name }}{% endif %}</title>
+  <title>{% if page.view == 'home' %}{{ site.title }} ({{ site.author.native_name }}) · {{ page.title | escape }}{% else %}{{ page.title | escape }} · {{ site.name }}{% endif %}</title>
   <meta name="description" content="{{ description | escape }}">
   <meta name="author" content="{{ site.name }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
@@ -31,10 +31,11 @@
   {% endif %}
   {% include academic/schema.html %}
   {% include head/custom.html %}
-  <link rel="preload" href="{{ '/assets/fonts/source-serif-4-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{{ '/assets/fonts/source-sans-3-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/inter-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/newsreader-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  {% assign revision = site.github.build_revision | slice: 0, 10 %}
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ revision }}">
+  <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}?v={{ revision }}">
   <script>
     try {
       const theme = localStorage.getItem('theme');

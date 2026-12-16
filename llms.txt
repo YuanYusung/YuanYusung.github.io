@@ -2,7 +2,7 @@
 layout: null
 sitemap: false
 ---
-# {{ site.name }}
+# {{ site.name }} ({{ site.author.native_name }})
 
 > {{ site.author.bio }} at the {{ site.author.employer }}. I study surface waves in dense seismic arrays and distributed acoustic sensing (DAS), with applications to the seafloor and fault zones.
 
@@ -28,7 +28,7 @@ sitemap: false
 {% endfor %}
 ## Data and software
 
-- [Data and code]({{ '/resources/' | absolute_url }}): Download links and examples.
+- [Data and code]({{ '/resources/' | absolute_url }}) lists the Zenodo dataset and GitHub repositories.
 {% for pair in site.data.resources %}{% assign resource = pair[1] %}- [{{ resource.short_name }}](https://doi.org/{{ resource.doi }}): {{ resource.type }}, {{ resource.version }}, {{ resource.license }}. {{ resource.description }}
 {% endfor %}- [TSI-Denoising tutorial]({{ site.data.resources.tsi.tutorial }}): Related Python implementation.
 

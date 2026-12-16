@@ -1,55 +1,26 @@
 {% assign mars = site.data.resources.mars %}
 {% assign tsi = site.data.resources.tsi %}
-<section class="split" id="mars">
-  <div>
-    <div class="eyebrow">Dataset</div>
-    <a class="muted" href="{{ mars.license_url }}">{{ mars.license }}</a>
-  </div>
-  <div>
-    <h2>{{ mars.short_name }}</h2>
-    <p>{{ mars.description }}</p>
-    <p class="byline">{{ mars.authors | join: ', ' }} · Zenodo {{ mars.version }} · <time>{{ mars.issued }}</time></p>
-    <div class="links"><a href="https://doi.org/{{ mars.doi }}">{{ mars.doi }} ↗</a><a href="{{ feature_url }}">Related article →</a></div>
-    <ul class="files">
-      {% for file in mars.files %}
-      <li><a href="{{ file.url }}"><code>{{ file.name }}</code> ↓</a>
-        <span>{{ file.description }}</span>
-      </li>
-      {% endfor %}
-    </ul>
-    <h3>Read the shear-wave velocity model</h3>
-    <pre><code>import numpy as np
-
-with np.load("final_model.npz",
-             allow_pickle=False) as m:
-    x, z = m["loc"], m["depth"]
-    vs = m["vs"]
-    print(x.size, z.size, vs.shape)</code></pre>
-    <p class="muted">This archive contains processed data products. For the denoising code cited in the paper, see <a href="{{ feature.denoising_code }}">Qiu &amp; Qin (2025)</a>.</p>
-  </div>
+<section aria-labelledby="data-title">
+  <h2 id="data-title">Data on Zenodo</h2>
+  <ul class="resource-list">
+    <li id="mars">
+      <a href="https://doi.org/{{ mars.doi }}">Monterey Bay DAS</a>
+      <span>Travel times, phase velocity maps and a 2D shear-wave velocity model.</span>
+    </li>
+  </ul>
 </section>
-<section class="split" id="tsi">
-  <div>
-    <div class="eyebrow">Software</div>
-    <a class="muted" href="{{ tsi.license_url }}">{{ tsi.license }}</a>
-  </div>
-  <div>
-    <h2>{{ tsi.short_name }}</h2>
-    <p>{{ tsi.description }}</p>
-    <p class="byline">{{ tsi.authors | join: ', ' }} · Zenodo {{ tsi.version }} · <time>{{ tsi.issued }}</time></p>
-    <div class="links">
-      <a href="{{ tsi.repository }}">GitHub ↗</a>
-      <a href="{{ tsi.tutorial }}">Tutorials ↗</a>
-      <a href="https://doi.org/{{ tsi.doi }}">{{ tsi.doi }} ↗</a>
-    </div>
-  </div>
-</section>
-<section class="split">
-  <div class="eyebrow">More tools</div>
-  <div>
+<section aria-labelledby="software-title">
+  <h2 id="software-title">Code on GitHub</h2>
+  <ul class="resource-list">
+    <li id="tsi">
+      <a href="{{ tsi.repository }}">{{ tsi.short_name }}</a>
+      <span>Separate surface-wave modes and denoise correlations.</span>
+    </li>
     {% for tool in site.data.software %}
-      <h3><a href="{{ tool.repository }}">{{ tool.name }} ↗</a></h3>
-      <p>{{ tool.description }}</p>
+      <li>
+        <a href="{{ tool.repository }}">{{ tool.name | escape }}</a>
+        <span>{{ tool.summary | default: tool.description | escape }}</span>
+      </li>
     {% endfor %}
-  </div>
+  </ul>
 </section>

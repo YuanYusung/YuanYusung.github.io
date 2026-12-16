@@ -193,6 +193,11 @@ body:hover .visually-hidden button {
   margin-right: 0.5em;
 }
 
+/* Use the same iD color in the author list and the profile. */
+.ai-orcid, .ai-orcid-square {
+  color: $orcid-color;
+}
+
 /* social icons*/
 
 .social-icons {
@@ -254,11 +259,6 @@ body:hover .visually-hidden button {
   .fa-mastodon,
   .fa-mastodon-square {
     color: $mastodon-color;
-  }
-
-  .ai-orcid,
-  .ai-orcid-square {
-    color: $orcid-color;
   }
 
   .fa-pinterest,
