@@ -1,0 +1,23 @@
+---
+layout: null
+sitemap: false
+---
+{
+  "person": {
+    "email": {{ site.author.email | jsonify }},
+    "name": {{ site.name | jsonify }},
+    "alternate_names": ["袁宇嵩", "Yuan Yusong"],
+    "url": {{ '/' | absolute_url | jsonify }},
+    "orcid": {{ site.author.orcid | jsonify }},
+    "github": "https://github.com/{{ site.author.github }}",
+    "affiliation": {{ site.author.employer | jsonify }},
+    "position": {{ site.author.bio | jsonify }}
+  },
+  "cv": {"url": {{ site.data.navigation.cv | jsonify }}},
+  "publications": [{% for paper in site.publications reversed %}{% include academic/record.html %}{% include academic/metadata.json %}{% unless forloop.last %},{% endunless %}{% endfor %}],
+  "archives": {{ site.data.resources | jsonify }},
+  "tools": {{ site.data.software | jsonify }},
+  "talks": [{% for talk in site.talks reversed %}
+    {"title": {{ talk.title | jsonify }}, "date": "{{ talk.date | date: '%Y-%m-%d' }}", "venue": {{ talk.venue | jsonify }}, "url": {{ talk.url | absolute_url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+}

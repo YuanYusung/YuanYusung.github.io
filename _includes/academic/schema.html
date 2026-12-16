@@ -1,0 +1,84 @@
+{% assign person_id = '/' | absolute_url | append: "#person" %}
+{% if page.view == "home" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org", "@type": "ProfilePage",
+  "url": {{ page.url | absolute_url | jsonify }},
+  "mainEntity": {
+    "@type": "Person", "@id": {{ person_id | jsonify }},
+    "email": {{ site.author.email | jsonify }},
+    "name": {{ site.name | jsonify }}, "givenName": "Yusong", "familyName": "Yuan",
+    "alternateName": ["袁宇嵩", "Yuan Yusong"],
+    "url": {{ '/' | absolute_url | jsonify }},
+    "image": {{ '/images/yuanyusong.webp' | absolute_url | jsonify }},
+    "sameAs": {{ site.social.links | jsonify }},
+    "subjectOf": {"@type": "CreativeWork", "name": "Curriculum vitae", "url": {{ site.data.navigation.cv | jsonify }}},
+    "jobTitle": {{ site.author.bio | jsonify }},
+    "affiliation": {"@type": "CollegeOrUniversity", "name": {{ site.author.employer | jsonify }}, "url": "https://www.ustc.edu.cn/"},
+    "knowsAbout": ["Seismology", "Distributed acoustic sensing", "Surface waves", "Ambient noise tomography"]
+  }
+}
+</script>
+{% elsif page.view == "paper" %}
+<meta name="citation_title" content="{{ paper.title | escape }}">
+{% for a in paper.authors %}<meta name="citation_author" content="{{ a.family | escape }}, {{ a.given | escape }}">
+{% for index in a.affiliations %}{% assign number = index | minus: 1 %}<meta name="citation_author_institution" content="{{ paper.affiliations[number] | escape }}">
+{% endfor %}<meta name="citation_author_orcid" content="https://orcid.org/{{ a.orcid }}">
+{% endfor %}<meta name="citation_journal_title" content="{{ paper.journal | escape }}">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="{{ record_url }}">
+<meta name="dcterms.dateAccepted" content="{{ paper.accepted_on }}">
+{% if released %}<meta name="citation_publication_date" content="{{ paper.published_on | date: '%Y/%m/%d' }}">
+{% if paper.volume %}<meta name="citation_volume" content="{{ paper.volume }}">{% endif %}
+{% if paper.article_number %}<meta name="citation_firstpage" content="{{ paper.article_number }}">{% endif %}{% endif %}
+{% if paper.doi %}<meta name="citation_doi" content="{{ paper.doi }}">{% endif %}
+{% if pdf_file %}<meta name="citation_pdf_url" content="{{ pdf_path | absolute_url }}">{% endif %}
+<link rel="alternate" type="text/markdown" href="{{ record_url }}summary.md">
+<link rel="alternate" type="application/json" href="{{ record_url }}metadata.json">
+<link rel="alternate" type="application/x-bibtex" href="{{ record_url }}citation.bib">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "{{ record_url }}#article", "url": {{ record_url | jsonify }},
+  "name": {{ paper.title | jsonify }}, "headline": {{ paper.title | jsonify }},
+  "inLanguage": "en", "abstract": {{ paper.abstract | jsonify }},
+  "keywords": {{ paper.keywords | jsonify }},
+  {% if paper.figures %}"image": [{% for fig in paper.figures %}
+    {"@type": "ImageObject", "name": "Figure {{ fig.number }}", "caption": {{ fig.caption | jsonify }},
+     "contentUrl": "{{ record_url }}figures/figure-{{ fig.number }}.png", "width": {{ fig.width }}, "height": {{ fig.height }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
+  {% endif %}"creativeWorkStatus": {{ paper.status | jsonify }},
+  "author": [{% for a in paper.authors %}
+    {"@type": "Person", "name": "{{ a.given }} {{ a.family }}",
+     "givenName": {{ a.given | jsonify }}, "familyName": {{ a.family | jsonify }},
+     "@id": {% if site.author.orcid contains a.orcid %}{{ person_id | jsonify }}{% else %}"https://orcid.org/{{ a.orcid }}"{% endif %},
+     "sameAs": "https://orcid.org/{{ a.orcid }}",
+     "affiliation": [{% for id in a.affiliations %}{% assign idx = id | minus: 1 %}{"@type":"Organization","name":{{ paper.affiliations[idx] | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]
+    }{% unless forloop.last %},{% endunless %}{% endfor %}],
+  "isPartOf": {"@type": "Periodical", "name": {{ paper.journal | jsonify }}},
+  "http://purl.org/dc/terms/dateAccepted": "{{ paper.accepted_on }}",
+  {% if released %}"datePublished": "{{ paper.published_on }}",{% endif %}
+  {% if paper.doi %}"identifier": "https://doi.org/{{ paper.doi }}","sameAs": "https://doi.org/{{ paper.doi }}",{% endif %}
+  {% if pdf_file %}"encoding": {"@type": "MediaObject","encodingFormat":"application/pdf","contentUrl":{{ pdf_path | absolute_url | jsonify }}},{% endif %}
+  "citation": [{"@type": "Dataset", "@id": "https://doi.org/{{ data_record.doi }}", "name": {{ data_record.name | jsonify }}},
+    {"@type":"SoftwareSourceCode", "@id": {{ paper.denoising_code | jsonify }}}]
+}
+</script>
+{% elsif page.view == "resources" %}
+{% for pair in site.data.resources %}{% assign resource = pair[1] %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org", "@type": "{{ resource.type }}",
+  "@id": "https://doi.org/{{ resource.doi }}", "identifier": "https://doi.org/{{ resource.doi }}",
+  "url": "{{ page.url | absolute_url }}#{{ pair[0] }}", "sameAs": "https://doi.org/{{ resource.doi }}",
+  "name": {{ resource.name | jsonify }}, "description": {{ resource.description | jsonify }},
+  "datePublished": "{{ resource.issued }}", "version": "{{ resource.version }}",
+  "license": "{{ resource.license_url }}",
+  "creator": [{% for name in resource.authors %}{"@type":"Person","name":{{ name | jsonify }}{% if name == site.name %},"@id":{{ person_id | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}],
+  {% if resource.files %}"distribution": [{% for file in resource.files %}
+    {"@type":"DataDownload","name":{{ file.name | jsonify }},"contentUrl":"{{ file.url }}","encodingFormat":"NPZ"}{% unless forloop.last %},{% endunless %}{% endfor %}]
+  {% else %}"codeRepository": "{{ resource.repository }}", "programmingLanguage": "Python"{% endif %}
+}
+</script>
+{% endfor %}
+{% endif %}

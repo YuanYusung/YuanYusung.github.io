@@ -1,0 +1,50 @@
+{
+  "type": "ScholarlyArticle",
+  "id": {{ paper.article_id | jsonify }},
+  "url": {{ record_url | jsonify }},
+  "title": {{ paper.title | jsonify }},
+  "journal": {{ paper.journal | jsonify }},
+  "status": {{ paper.status | jsonify }},
+  "accepted_on": {{ paper.accepted_on | jsonify }},
+  "published_on": {{ paper.published_on | jsonify }},
+  "volume": {{ paper.volume | jsonify }},
+  "article_number": {{ paper.article_number | jsonify }},
+  "doi": {{ paper.doi | jsonify }},
+  "authors": [{% for a in paper.authors %}
+    {
+      "name": "{{ a.given }} {{ a.family }}",
+      "given": {{ a.given | jsonify }},
+      "family": {{ a.family | jsonify }},
+      "orcid": "https://orcid.org/{{ a.orcid }}",
+      "affiliations": [{% for id in a.affiliations %}{% assign index = id | minus: 1 %}{{ paper.affiliations[index] | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% if a.present_address %}{% assign index = a.present_address | minus: 1 %},
+      "present_address": {{ paper.affiliations[index] | jsonify }}{% endif %}
+    }{% unless forloop.last %},{% endunless %}{% endfor %}
+  ],
+  "corresponding_author": {{ paper.corresponding | jsonify }},
+  "keywords": {{ paper.keywords | jsonify }},
+  "abstract": {{ paper.abstract | jsonify }},
+  "key_points": {{ paper.key_points | jsonify }},
+  "summary": {{ paper.excerpt | strip_html | strip | jsonify }},
+  "finding": {{ paper.finding | jsonify }},
+  "limitations": {{ paper.limits | jsonify }},
+  "plain_language_summary": {{ paper.plain_language_summary | jsonify }},
+  "figures": [{% for fig in paper.figures %}
+    {"number": {{ fig.number }}, "url": "{{ record_url }}figures/figure-{{ fig.number }}.png",
+     "caption": {{ fig.caption | jsonify }}, "alt": {{ fig.alt | jsonify }},
+     "width": {{ fig.width }}, "height": {{ fig.height }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ],
+  "sections": {{ paper.sections | jsonify }},
+  "rights_notice": {{ credit | jsonify }},
+  "accepted_manuscript_url": {% if pdf_file %}{{ pdf_path | absolute_url | jsonify }}{% else %}null{% endif %},
+  "data_files": {{ data_record.files | jsonify }},
+  "links": {
+    "summary": "{{ record_url }}summary.md",
+    "bibtex": "{{ record_url }}citation.bib",
+    "cff": "{{ record_url }}citation.cff",
+    "json": "{{ record_url }}metadata.json",
+    "data": "https://doi.org/{{ data_record.doi }}",
+    "denoising_code_cited_in_paper": {{ paper.denoising_code | jsonify }},
+    "related_software": {{ software.repository | jsonify }},
+    "related_software_archive": "https://doi.org/{{ software.doi }}"
+  }
+}

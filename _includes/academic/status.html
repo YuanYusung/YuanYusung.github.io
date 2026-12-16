@@ -1,0 +1,5 @@
+{%- if include.paper.status == 'published' -%}
+  Published
+{%- elsif include.paper.status == 'accepted' -%}
+  Accepted
+{%- else -%}{{ include.paper.status | escape }}{%- endif -%}

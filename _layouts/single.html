@@ -26,7 +26,7 @@ layout: default
     <div class="page__inner-wrap">
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
-          {% if page.title %}<h1 class="page__title" itemprop="headline">{% include i18n-text.html en=page.title zh=page.title_zh %}</h1>{% endif %}
+          {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | escape }}</h1>{% endif %}
           {% if page.read_time %}
             <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
           {% endif %}
@@ -45,8 +45,7 @@ layout: default
       {% endunless %}
 
       <section class="page__content" itemprop="text">
-        <div class="i18n-en i18n-block" lang="en">{{ content }}</div>
-        {% if page.content_zh %}<div class="i18n-zh i18n-block" lang="zh-CN">{{ page.content_zh | markdownify }}</div>{% endif %}
+        {{ content }}
 
         {% if page.citation and page.paperurl and page.slidesurl and page.bibtexurl %}
           <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}">Download Paper</a> | <a href="{{ page.slidesurl }}">Download Slides</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>

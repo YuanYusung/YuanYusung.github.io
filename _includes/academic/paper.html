@@ -1,0 +1,119 @@
+{% assign folder = paper.url | relative_url %}
+<article>
+  <header class="paper-header">
+    <div class="eyebrow">
+      <a href="{{ '/publications/' | relative_url }}">← Publications</a>
+      <span>/</span> {{ paper.article_id }}
+    </div>
+    <h1 class="page__title">{% include academic/title.html title=paper.title %}</h1>
+    <ul class="authors">
+      {% for a in paper.authors %}
+        {% assign fullname = a.given | append: " " | append: a.family %}
+        <li>
+          <a href="https://orcid.org/{{ a.orcid }}" title="ORCID {{ a.orcid }}" aria-label="{{ fullname }}, ORCID {{ a.orcid }}">
+            {{ fullname }}<sup>{{ a.affiliations | join: ',' }}{% if a.present_address %},{{ a.present_address }}{% endif %}{% if fullname == paper.corresponding %}*{% endif %}</sup> <i class="ai ai-orcid" aria-hidden="true"></i>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+    <p class="venue"><em>{{ paper.journal }}</em> · <strong class="publication-date">{% include academic/status.html paper=paper %} <time>{{ paper.published_on | default: paper.accepted_on }}</time></strong>
+      {% include academic/doi.html paper=paper %}
+    </p>
+    <p class="notice rights">{{ credit }}</p>
+    <div class="links formats">
+      {% if pdf_file %}<a class="primary" href="{{ pdf_path | relative_url }}">Accepted manuscript PDF</a>{% endif %}
+      <a href="#citation">Cite this paper</a>
+      <a href="#data">Data &amp; code</a>
+      <a href="{{ folder }}summary.md">Markdown</a>
+      <a href="{{ folder }}metadata.json">JSON</a>
+      <a href="{{ folder }}citation.bib">BibTeX</a>
+      <a href="{{ folder }}citation.cff">CFF</a>
+    </div>
+  </header>
+  <div class="paper-grid">
+    <details class="article-toc">
+      <summary>On this page</summary>
+      <nav class="contents" aria-label="Article contents">
+        <a href="#abstract">Abstract</a>
+        <a href="#key-points">Key points</a>
+        {% for section in paper.sections %}<a href="#{{ section.id }}">{{ section.title }}</a>{% endfor %}
+        <a href="#full-text">Full text</a>
+        <a href="#data">Data availability</a>
+        <a href="#code">Code availability</a>
+        <a href="#authors">Authors &amp; affiliations</a>
+        <a href="#citation">Citation</a>
+      </nav>
+    </details>
+    <div class="reading">
+      <section id="abstract">
+        <h2>Abstract</h2>
+        <p>{{ paper.abstract | escape }}</p>
+      </section>
+      <section id="key-points">
+        <h2>Key points</h2>
+        <ul>{% for point in paper.key_points %}<li>{{ point | escape }}</li>{% endfor %}</ul>
+      </section>
+      {% for section in paper.sections %}
+      <section id="{{ section.id }}">
+        <h2>{{ section.title }}</h2>
+        {% for item in section.items %}
+          <p>{{ item.text | escape }}</p>
+          {% for n in item.figures %}{% include academic/figure.html work=paper number=n %}{% endfor %}
+        {% endfor %}
+        {% for formula in section.equations %}
+          <div class="equation" id="eq-{{ forloop.index }}">
+            <div class="formula">{{ site.data.mathml[formula.tex] | default: formula.tex }}</div><span>({{ forloop.index }})</span>
+          </div>
+          <p>{{ formula.explanation | escape }}</p>
+        {% endfor %}
+        {% for n in section.figures %}{% include academic/figure.html work=paper number=n %}{% endfor %}
+      </section>
+      {% endfor %}
+      <section id="full-text">
+        <h2>Full text</h2>
+        {% if pdf_file %}
+          <a class="primary" href="{{ pdf_path | relative_url }}">Author accepted manuscript · PDF</a>
+        {% else %}
+          <p>The author accepted manuscript has not yet been posted here.</p>
+        {% endif %}
+        {% if released and paper.doi %}<p><a href="https://doi.org/{{ paper.doi }}">Journal page</a></p>{% endif %}
+      </section>
+      <section id="data">
+        <h2>Data availability</h2>
+        <p>{{ data_record.description }}</p>
+        <p>{{ data_record.authors | join: ", " }} · Zenodo {{ data_record.version }} · {{ data_record.license }}<br>
+          <a href="https://doi.org/{{ data_record.doi }}">Data DOI {{ data_record.doi }}</a></p>
+        <a href="{{ resources_url }}#{{ paper.dataset }}">Data files and NumPy example</a>
+      </section>
+      <section id="code">
+        <h2>Code availability</h2>
+        <p>The paper cites the denoising code archived by Qiu and Qin (2025) on <a href="{{ paper.denoising_code }}">Mendeley Data</a>.</p>
+        <p><a href="{{ software.repository }}">TSI-Denoising</a> is a related Python implementation with tutorials on mode separation and three-station interferometry.</p>
+        <div class="links"><a href="{{ software.repository }}">GitHub</a><a href="{{ software.tutorial }}">Tutorials</a><a href="https://doi.org/{{ software.doi }}">Software DOI {{ software.doi }}</a></div>
+      </section>
+      <section id="authors">
+        <h2>Authors and affiliations</h2>
+        <ul class="author-ids">
+          {% for a in paper.authors %}
+            <li>{{ a.given }} {{ a.family }}<sup>{{ a.affiliations | join: ',' }}{% if a.present_address %},{{ a.present_address }}{% endif %}</sup> <a href="https://orcid.org/{{ a.orcid }}">ORCID {{ a.orcid }}</a></li>
+          {% endfor %}
+        </ul>
+        <p>* Corresponding author · {{ paper.corresponding }}</p>
+        <ol class="affiliations">
+          {% for affiliation in paper.affiliations %}
+            <li>{% if forloop.index == paper.authors.first.present_address %}<em>Present address · </em>{% endif %}{{ affiliation }}</li>
+          {% endfor %}
+        </ol>
+      </section>
+      <section id="citation">
+        <h2>Citation</h2>
+        <p class="citation">{% include academic/citation.html %}</p>
+        <div class="links">
+          <button type="button" hidden id="copy-bib">Copy BibTeX</button>
+          <a download href="{{ folder }}citation.bib">BibTeX</a><a download href="{{ folder }}citation.cff">CFF</a>
+        </div>
+        <pre><code id="bibtex">{% capture bibtex %}{% include academic/citation.bib %}{% endcapture %}{{ bibtex | strip | escape }}</code></pre>
+      </section>
+    </div>
+  </div>
+</article>

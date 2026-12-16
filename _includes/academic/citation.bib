@@ -1,0 +1,13 @@
+{%- assign brace = '{' -%}
+@article{{ brace }}{{ paper.bibkey }},
+  author = {{ brace }}{% for author in paper.authors %}{{ author.family }}, {{ author.given }}{% unless forloop.last %} and {% endunless %}{% endfor %}},
+  title = {{ brace }}{{ brace }}{{ paper.title }}}},
+  journal = {{ brace }}{{ paper.journal }}},
+{% if released %}  year = {{ brace }}{{ paper.published_on | date: "%Y" }}},
+{% if paper.volume %}  volume = {{ brace }}{{ paper.volume }}},
+{% endif %}{% if paper.article_number %}  pages = {{ brace }}{{ paper.article_number }}},
+{% endif %}{% else %}  year = {in press},
+  note = {Accepted for publication on {{ paper.accepted_on }}},
+{% endif %}{% if paper.doi %}  doi = {{ brace }}{{ paper.doi }}},
+{% endif %}  url = {{ brace }}{{ record_url }}}
+}

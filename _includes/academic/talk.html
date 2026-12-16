@@ -1,0 +1,7 @@
+<article class="narrow">
+  <a class="eyebrow" href="{{ '/talks/' | relative_url }}">← Talks</a>
+  <h1 class="page__title">{{ page.title | escape }}</h1>
+  <p class="byline">{{ page.date | date: "%Y-%m-%d" }} · {{ page.venue }} · {{ page.location }}</p>
+  {{ content }}
+  <a href="{{ feature_url }}">Monterey Bay paper →</a>
+</article>

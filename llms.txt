@@ -1,0 +1,39 @@
+---
+layout: null
+sitemap: false
+---
+# {{ site.name }}
+
+> {{ site.author.bio }} at the {{ site.author.employer }}. I study surface waves in dense seismic arrays and distributed acoustic sensing (DAS), with applications to the seafloor and fault zones.
+
+[Email](mailto:{{ site.author.email }}) · [ORCID]({{ site.author.orcid }}) · [GitHub](https://github.com/{{ site.author.github }})
+
+## Research
+
+- [Profile]({{ '/' | absolute_url }}): Biography and contact information.
+- [Curriculum vitae on GitHub]({{ site.data.navigation.cv }}) links to the latest CV in English and Chinese.
+- [Research index]({{ '/research.json' | absolute_url }}): Structured paper records, data files, software and talks.
+- [Research overview]({{ '/research/' | absolute_url }}): Seafloor imaging in Monterey Bay with distributed acoustic sensing.
+- [Publications]({{ '/publications/' | absolute_url }}): Manuscripts and their publication status.
+{% for paper in site.publications reversed %}{% include academic/record.html %}
+## {{ paper.title }}
+
+- [Article page]({{ record_url }}): {{ author_list }}. {{ paper.journal }}. {% if released %}Published {{ paper.published_on }}.{% else %}Accepted {{ paper.accepted_on }}.{% endif %}{% if paper.doi %} [DOI {{ paper.doi }}](https://doi.org/{{ paper.doi }}).{% endif %}
+- [Research summary]({{ record_url }}summary.md): {{ paper.excerpt | strip_html | strip }}
+- [Article metadata]({{ record_url }}metadata.json): Authors, affiliations, ORCIDs, abstract, equations, findings, limitations, original figure URLs and captions.
+- [BibTeX]({{ record_url }}citation.bib): Article citation.
+- [Citation File Format]({{ record_url }}citation.cff): Article in preferred-citation.
+{% if pdf_file %}- [Author accepted manuscript]({{ pdf_path | absolute_url }}): Unformatted peer-reviewed text.
+{% endif %}- [Denoising code cited in the article]({{ paper.denoising_code }}): Qiu and Qin.
+{% endfor %}
+## Data and software
+
+- [Data and code]({{ '/resources/' | absolute_url }}): Download links and examples.
+{% for pair in site.data.resources %}{% assign resource = pair[1] %}- [{{ resource.short_name }}](https://doi.org/{{ resource.doi }}): {{ resource.type }}, {{ resource.version }}, {{ resource.license }}. {{ resource.description }}
+{% endfor %}- [TSI-Denoising tutorial]({{ site.data.resources.tsi.tutorial }}): Related Python implementation.
+
+## Optional
+
+- [Talks]({{ '/talks/' | absolute_url }}): Presentations in Chinese.
+{% for tool in site.data.software %}- [{{ tool.name }}]({{ tool.repository }}): {{ tool.description }}
+{% endfor %}

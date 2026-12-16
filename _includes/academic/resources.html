@@ -1,0 +1,55 @@
+{% assign mars = site.data.resources.mars %}
+{% assign tsi = site.data.resources.tsi %}
+<section class="split" id="mars">
+  <div>
+    <div class="eyebrow">Dataset</div>
+    <a class="muted" href="{{ mars.license_url }}">{{ mars.license }}</a>
+  </div>
+  <div>
+    <h2>{{ mars.short_name }}</h2>
+    <p>{{ mars.description }}</p>
+    <p class="byline">{{ mars.authors | join: ', ' }} · Zenodo {{ mars.version }} · <time>{{ mars.issued }}</time></p>
+    <div class="links"><a href="https://doi.org/{{ mars.doi }}">{{ mars.doi }} ↗</a><a href="{{ feature_url }}">Related article →</a></div>
+    <ul class="files">
+      {% for file in mars.files %}
+      <li><a href="{{ file.url }}"><code>{{ file.name }}</code> ↓</a>
+        <span>{{ file.description }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <h3>Read the shear-wave velocity model</h3>
+    <pre><code>import numpy as np
+
+with np.load("final_model.npz",
+             allow_pickle=False) as m:
+    x, z = m["loc"], m["depth"]
+    vs = m["vs"]
+    print(x.size, z.size, vs.shape)</code></pre>
+    <p class="muted">This archive contains processed data products. For the denoising code cited in the paper, see <a href="{{ feature.denoising_code }}">Qiu &amp; Qin (2025)</a>.</p>
+  </div>
+</section>
+<section class="split" id="tsi">
+  <div>
+    <div class="eyebrow">Software</div>
+    <a class="muted" href="{{ tsi.license_url }}">{{ tsi.license }}</a>
+  </div>
+  <div>
+    <h2>{{ tsi.short_name }}</h2>
+    <p>{{ tsi.description }}</p>
+    <p class="byline">{{ tsi.authors | join: ', ' }} · Zenodo {{ tsi.version }} · <time>{{ tsi.issued }}</time></p>
+    <div class="links">
+      <a href="{{ tsi.repository }}">GitHub ↗</a>
+      <a href="{{ tsi.tutorial }}">Tutorials ↗</a>
+      <a href="https://doi.org/{{ tsi.doi }}">{{ tsi.doi }} ↗</a>
+    </div>
+  </div>
+</section>
+<section class="split">
+  <div class="eyebrow">More tools</div>
+  <div>
+    {% for tool in site.data.software %}
+      <h3><a href="{{ tool.repository }}">{{ tool.name }} ↗</a></h3>
+      <p>{{ tool.description }}</p>
+    {% endfor %}
+  </div>
+</section>

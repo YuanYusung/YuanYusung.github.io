@@ -1,0 +1,47 @@
+# {{ paper.title }}
+
+> {{ credit }}
+
+{{ author_list }}. *{{ paper.journal }}*. {% if released %}Published {{ paper.published_on }}.{% else %}Accepted {{ paper.accepted_on }}.{% endif %}{% if paper.doi %} [Article DOI](https://doi.org/{{ paper.doi }}).{% endif %}
+
+[Paper page]({{ record_url }}) · [Metadata]({{ record_url }}metadata.json) · [BibTeX]({{ record_url }}citation.bib) · [CFF]({{ record_url }}citation.cff)
+
+## Abstract
+
+{{ paper.abstract }}
+
+## Key points
+{% for point in paper.key_points %}
+- {{ point }}{% endfor %}
+
+## Plain Language Summary
+
+{{ paper.plain_language_summary }}
+
+{% for section in paper.sections %}
+## {{ section.title }}
+{% for item in section.items %}
+{{ item.text }}
+{% for n in item.figures %}{% include academic/figure.txt number=n %}{% endfor %}{% endfor %}{% for formula in section.equations %}
+```math
+{{ formula.tex }}
+```
+
+{{ formula.explanation }}
+{% endfor %}{% for n in section.figures %}{% include academic/figure.txt number=n %}{% endfor %}{% endfor %}
+## Full text
+
+{% if pdf_file %}[Author accepted manuscript]({{ pdf_path | absolute_url }}){% else %}The author accepted manuscript is not yet posted here.{% endif %}
+
+## Data and code
+
+- [Monterey Bay data by Yuan and Qiu](https://doi.org/{{ data_record.doi }}). {{ data_record.description }}
+- [Denoising code cited in the paper by Qiu and Qin]({{ paper.denoising_code }}).
+- [Related Python implementation, TSI-Denoising]({{ software.repository }}) and its [software DOI](https://doi.org/{{ software.doi }}).
+
+## Citation
+
+{% capture reference %}{% include academic/citation.html %}{% endcapture %}{{ reference | replace: '<em>', '*' | replace: '</em>', '*' | strip_html | replace: '&amp;', '&' | strip }}
+
+```bibtex
+{% include academic/citation.bib %}```

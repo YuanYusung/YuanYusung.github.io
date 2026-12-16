@@ -1,0 +1,74 @@
+---
+---
+{%- assign description = page.excerpt | default: site.description | markdownify | strip_html | strip_newlines | truncate: 230 -%}
+{%- assign feature = site.publications | where: 'featured', true | first -%}
+{%- assign feature_url = feature.url | relative_url -%}
+{%- assign resources_url = '/resources/' | relative_url -%}
+{%- if page.view == 'paper' -%}
+  {%- assign paper = page -%}
+  {%- include academic/record.html -%}
+{%- endif -%}
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.view == 'home' %}{{ site.title }} · {{ page.title | escape }}{% else %}{{ page.title | escape }} · {{ site.name }}{% endif %}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <meta name="author" content="{{ site.name }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="describedby" type="text/plain" href="{{ '/llms.txt' | absolute_url }}">
+  <link rel="describedby" type="application/json" href="{{ '/research.json' | absolute_url }}">
+  <meta property="og:type" content="{% if page.view == 'paper' %}article{% else %}website{% endif %}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ page.title | escape }} · {{ site.name }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  {% if page.preview_figure %}
+    <meta property="og:image" content="{{ page.url | absolute_url }}figures/figure-{{ page.preview_figure }}.png">
+  {% else %}
+    <meta property="og:image" content="{{ site.author.avatar | prepend: '/images/' | absolute_url }}">
+  {% endif %}
+  {% include academic/schema.html %}
+  {% include head/custom.html %}
+  <link rel="preload" href="{{ '/assets/fonts/source-serif-4-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/source-sans-3-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
+  <script>
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch (e) {}
+  </script>
+  <script defer src="{{ '/assets/js/appearance.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/academic.js' | relative_url }}"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {% include masthead.html %}
+  <main id="main">
+    {% include sidebar.html %}
+    <div class="page">
+      <div class="page__inner-wrap">
+        {% unless page.view == 'paper' or page.view == 'talk' %}
+          <header><h1 class="page__title">{{ page.title | escape }}</h1></header>
+        {% endunless %}
+        <section class="page__content {{ page.view }}">
+          {% include academic/{{ page.view }}.html %}
+        </section>
+      </div>
+    </div>
+  </main>
+  <div class="page__footer">
+    <footer>
+      <a href="{{ '/sitemap/' | relative_url }}">Sitemap</a> ·
+      <a href="{{ '/research.json' | relative_url }}">Research JSON</a> ·
+      <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a>
+      {% include footer.html %}
+    </footer>
+  </div>
+</body>
+</html>

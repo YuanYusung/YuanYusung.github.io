@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+type: dataset
+title: {{ paper.title | prepend: 'Bibliographic metadata for ' | jsonify }}
+message: "Use the preferred citation for the article. Cite the dataset and software separately when used."
+url: "{{ record_url }}metadata.json"
+authors: &authors
+{% for a in paper.authors %}  - given-names: {{ a.given | jsonify }}
+    family-names: {{ a.family | jsonify }}
+    orcid: "https://orcid.org/{{ a.orcid }}"
+    affiliation: {% capture institutions %}{% for id in a.affiliations %}{% assign idx = id | minus: 1 %}{{ paper.affiliations[idx] }}{% unless forloop.last %} / {% endunless %}{% endfor %}{% endcapture %}{{ institutions | jsonify }}
+{% endfor %}preferred-citation:
+  type: article
+  title: {{ paper.title | jsonify }}
+  authors: *authors
+  journal: {{ paper.journal | jsonify }}
+  url: {{ record_url | jsonify }}
+{% if released %}  year: {{ paper.published_on | date: "%Y" }}
+  date-published: "{{ paper.published_on }}"
+{% if paper.volume %}  volume: "{{ paper.volume }}"
+{% endif %}{% if paper.article_number %}  pages: "{{ paper.article_number }}"
+{% endif %}{% else %}  status: in-press
+  notes: "Accepted for publication on {{ paper.accepted_on }}."
+{% endif %}{% if paper.doi %}  doi: "{{ paper.doi }}"
+{% endif %}

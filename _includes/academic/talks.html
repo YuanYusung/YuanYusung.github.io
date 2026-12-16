@@ -1,0 +1,9 @@
+{% for talk in site.talks reversed %}
+<article class="split">
+  <div class="eyebrow"><time datetime="{{ talk.date | date: '%Y-%m-%d' }}">{{ talk.date | date: '%Y-%m-%d' }}</time></div>
+  <div>
+    <h2><a href="{{ talk.url | relative_url }}">{{ talk.title }}</a></h2>
+    <p>{{ talk.type }} · {{ talk.venue }} · {{ talk.location }}</p>
+  </div>
+</article>
+{% endfor %}

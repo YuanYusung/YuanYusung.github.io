@@ -1,0 +1,5 @@
+{%- assign words = include.title | split: ' ' -%}
+{%- for word in words -%}
+  {%- unless forloop.first -%}{{ ' ' }}{%- endunless -%}
+  {%- if word contains '-' -%}<span class="title-term">{{ word | escape }}</span>{%- else -%}{{ word | escape }}{%- endif -%}
+{%- endfor -%}

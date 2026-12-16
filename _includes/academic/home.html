@@ -1,0 +1,10 @@
+{{ content }}
+
+{% if feature %}
+  <h2>Recent publication</h2>
+  <p>
+    <a href="{{ feature_url }}">{% include academic/title.html title=feature.title %}</a><br>
+    <em>{{ feature.journal }}</em> · <span class="publication-date">{% include academic/status.html paper=feature %} <time>{{ feature.published_on | default: feature.accepted_on }}</time></span>
+    {% include academic/doi.html paper=feature %}
+  </p>
+{% endif %}

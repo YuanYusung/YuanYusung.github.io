@@ -1,0 +1,21 @@
+{{ content }}
+
+{% if feature %}
+  <h2>Seafloor imaging in Monterey Bay</h2>
+  <p>
+    <a href="{{ feature_url }}">{% include academic/title.html title=feature.title %}</a><br>
+    {% for a in feature.authors %}{{ a.given }} {{ a.family }}{% unless forloop.last %}, {% endunless %}{% endfor %}<br>
+    <em>{{ feature.journal }}</em> · <span class="publication-date">{% include academic/status.html paper=feature %} <time>{{ feature.published_on | default: feature.accepted_on }}</time></span>
+    {% include academic/doi.html paper=feature %}
+  </p>
+  <h3>Plain Language Summary</h3>
+  <p>{{ feature.plain_language_summary | escape }}</p>
+  {% if feature.preview_figure %}
+    {% include academic/figure.html work=feature number=feature.preview_figure preview=true %}
+  {% endif %}
+  <p class="links">
+    <a href="{{ feature_url }}">Paper and figures</a>
+    <a href="{{ resources_url }}#{{ feature.dataset }}">Data and code</a>
+    <a href="{{ feature_url }}#citation">Citation</a>
+  </p>
+{% endif %}

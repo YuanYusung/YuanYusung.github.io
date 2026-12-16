@@ -1,0 +1,23 @@
+{% for paper in site.publications reversed %}
+  {% include academic/record.html %}
+  <article class="split">
+    <div>
+      <div class="eyebrow">{% include academic/status.html paper=paper %}</div>
+      <time>{{ paper.published_on | default: paper.accepted_on }}</time>
+    </div>
+    <div>
+      <h2><a href="{{ paper.url | relative_url }}">{% include academic/title.html title=paper.title %}</a></h2>
+      <p>{{ author_list }}<br><em>{{ paper.journal }}</em>
+        {% include academic/doi.html paper=paper %}
+      </p>
+      <p>{{ paper.excerpt }}</p>
+      <div class="links">
+        <a href="{{ paper.url | relative_url }}">Article page →</a>
+        {% if pdf_file %}<a href="{{ pdf_path | relative_url }}">Accepted manuscript PDF</a>{% endif %}
+        <a href="{{ paper.url | relative_url }}citation.bib">BibTeX</a>
+        <a href="{{ paper.url | relative_url }}metadata.json">JSON</a>
+      </div>
+    </div>
+  </article>
+{% endfor %}
+<a href="{{ '/research/' | relative_url }}">Research overview →</a>

@@ -1,0 +1,3 @@
+{%- if include.paper.doi -%}
+  <span class="article-doi"><strong>DOI:</strong>&nbsp;<a href="https://doi.org/{{ include.paper.doi | escape }}">{{ include.paper.doi | escape }}</a></span>
+{%- endif -%}

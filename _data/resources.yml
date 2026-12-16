@@ -1,0 +1,41 @@
+mars:
+  type: Dataset
+  name: 'Data for "Mitigating the Resolution-SNR Trade-Off in DAS Ambient Noise Imaging: Application to Monterey Bay"'
+  short_name: Monterey Bay · MARS DAS
+  authors: ["Yusong Yuan", "Hongrui Qiu"]
+  doi: 10.5281/zenodo.21133687
+  issued: "2026-07-02"
+  version: v1
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  bibkey: YuanQiuMontereyData2026
+  description: "Phase travel times from 10,841 directed source–receiver records (5,421 distinct channel pairs when directions are combined), two phase-velocity grids and a 2D shear-wave velocity model along the 5–8 km section of the MARS submarine cable in Monterey Bay."
+  files:
+    - name: phase_travel_time_dispersion.npz
+      url: https://zenodo.org/records/21133687/files/phase_travel_time_dispersion.npz
+      md5: d1e12529646fa75370a6c13dd0f2b677
+      directed_records: 10841
+      unordered_channel_pairs: 5421
+      description: "Travel times and periods in seconds, 10,841 × 101"
+    - name: phase_velocity_map.npz
+      url: https://zenodo.org/records/21133687/files/phase_velocity_map.npz
+      md5: 94ea724aa271257ea9d63c011f399afa
+      description: "Mean phase velocity and standard deviation in km/s, 79 periods per segment"
+    - name: final_model.npz
+      url: https://zenodo.org/records/21133687/files/final_model.npz
+      md5: a5e59d4b0d81bf6e5e2faac7d6cbe71a
+      description: "Vs in km/s indexed by location and depth in km, 151 × 396. NaN marks missing samples."
+tsi:
+  type: SoftwareSourceCode
+  name: "TSI-Denoising: High-frequency surface-wave mode separation and three-station interferometry denoising for dense 1-D arrays"
+  short_name: TSI-Denoising
+  authors: ["Yusong Yuan", "Hongrui Qiu"]
+  doi: 10.5281/zenodo.21853472
+  issued: "2026-08-08"
+  version: "0.1.0"
+  license: MIT
+  license_url: https://opensource.org/licenses/MIT
+  bibkey: YuanQiuTSI2026
+  repository: https://github.com/YuanYusung/TSI-Denoising
+  tutorial: https://github.com/YuanYusung/TSI-Denoising/blob/main/tutorial/README.md
+  description: "A Python package for separating surface-wave modes and denoising ambient-noise correlations on dense linear arrays. The tutorials use Monterey Bay DAS and Ramona Reservation nodal data."

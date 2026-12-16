@@ -8,6 +8,24 @@
    sorted by the dependencies. Also, the first two lines of the file are required by Jekyll.
  */
 
+// The Latin fonts are served alongside the site, including in offline previews.
+@each $style in normal, italic {
+  @font-face {
+    font-family: "Source Serif 4";
+    font-style: $style;
+    font-weight: 200 900;
+    font-display: swap;
+    src: url("../fonts/source-serif-4-latin-wght-#{$style}.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Source Sans 3";
+    font-style: $style;
+    font-weight: 200 900;
+    font-display: swap;
+    src: url("../fonts/source-sans-3-latin-wght-#{$style}.woff2") format("woff2");
+  }
+}
+
 @import
     "vendor/breakpoint/breakpoint",
 
@@ -41,19 +59,3 @@
     "vendor/font-awesome/solid",
     "vendor/font-awesome/brands"
 ;
-
-.i18n-zh {
-  display: none;
-}
-
-html[data-language="zh"] .i18n-en {
-  display: none !important;
-}
-
-html[data-language="zh"] .i18n-zh {
-  display: inline;
-}
-
-html[data-language="zh"] .i18n-zh.i18n-block {
-  display: block;
-}

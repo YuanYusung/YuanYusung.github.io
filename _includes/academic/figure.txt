@@ -1,0 +1,4 @@
+{% assign fig = paper.figures | where: 'number', include.number | first %}
+![{{ fig.alt }}]({{ record_url }}figures/figure-{{ fig.number }}.png)
+
+**Figure {{ fig.number }}.** {{ fig.caption }}

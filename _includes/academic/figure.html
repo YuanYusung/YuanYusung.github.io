@@ -1,0 +1,20 @@
+{% assign fig = include.work.figures | where: 'number', include.number | first %}
+{% assign file = include.work.url | append: 'figures/figure-' | append: fig.number | append: '.png' | relative_url %}
+{% if fig.collapsed and include.preview != true %}
+<details class="more-figure" id="figure-{{ fig.number }}">
+  <summary>Figure {{ fig.number }}. {{ fig.alt | escape }}</summary>
+{% endif %}
+<figure class="paper-figure"{% unless fig.collapsed and include.preview != true %} id="figure-{{ fig.number }}"{% endunless %}>
+  <a href="{{ file }}" title="Open full-size figure">
+    <img src="{{ file }}" width="{{ fig.width }}" height="{{ fig.height }}" loading="lazy" decoding="async" alt="{{ fig.alt | escape }}">
+  </a>
+  <figcaption>
+    {% if include.preview %}
+      <a href="{{ feature_url }}#figure-{{ fig.number }}">Figure {{ fig.number }}</a>.
+      {{ fig.caption | split: '. ' | first | escape }}.
+    {% else %}
+      <span><strong>Figure {{ fig.number }}.</strong> {{ fig.caption | escape }}</span>
+    {% endif %}
+  </figcaption>
+</figure>
+{% if fig.collapsed and include.preview != true %}</details>{% endif %}

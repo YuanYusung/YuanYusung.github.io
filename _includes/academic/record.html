@@ -1,0 +1,20 @@
+{%- comment -%}Derive all links and the PDF availability from the same record.{%- endcomment -%}
+{%- assign record_url = paper.url | absolute_url -%}
+{%- assign pdf_path = paper.url | append: 'accepted.pdf' -%}
+{%- assign pdf_file = site.static_files | where: "path", pdf_path | first -%}
+{%- assign data_record = site.data.resources[paper.dataset] -%}
+{%- assign software = site.data.resources[paper.related_software] -%}
+{%- assign released = false -%}
+{%- if paper.status == "published" and paper.published_on -%}{%- assign released = true -%}{%- endif -%}
+{%- capture author_list -%}
+  {%- for author in paper.authors -%}
+    {{ author.given }} {{ author.family }}{% unless forloop.last %}, {% endunless %}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- capture credit -%}
+  {%- if released -%}
+  An edited version of this paper was published by AGU. Published {{ paper.published_on | date: "%Y" }} American Geophysical Union.
+  {%- else -%}
+  Accepted for publication in {{ paper.journal }}. Published {{ paper.rights_year }} American Geophysical Union. Further reproduction or electronic distribution is not permitted.
+  {%- endif -%}
+{%- endcapture -%}
